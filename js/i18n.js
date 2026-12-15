@@ -120,7 +120,7 @@
   "t111": "Live demo menu",
   "t112": "Demo with ordering",
   "t113": "Completed projects.",
-  "t114": "Beyond digital menus, I build complete custom systems — a website and a native Android app connected in real time to a shared database. In my free time I make projects for my hometown of Krumovgrad and programs for Windows.",
+  "t114": "Beyond digital menus, I build complete custom systems — a website and a native Android app connected in real time to a shared database. I also built RadoCAD — a CAD and CNC program for machine shops. In my free time I make projects for my hometown of Krumovgrad and programs for Windows.",
   "t115": "Client project",
   "t116": "Car wash · Krumovgrad",
   "t117": "A complete digital booking system — website, native Android app and admin panel, connected in real time.",
@@ -168,6 +168,24 @@
   "t159": "Consultation",
   "t160": "free",
   "t161": "© 2026 Radoslav Chakarov · Digital solutions for bars and restaurants",
+  "t163": "Completed project · v0.78",
+  "t164": "2D/3D CAD and CNC program · C#/.NET 8 and WPF",
+  "t165": "A program for small machine shops — an AutoCAD Mechanical alternative, fully in Bulgarian. Drawing, 3D model and the file for the machine in one program. Built with AI as an assistant; the requirements, testing and releases are mine.",
+  "t166": "2D drafting with dimensions, layers, parts list and printing to scale",
+  "t167": "3D parts, assemblies with constraints, gears and shafts",
+  "t168": "Sheet metal with flat patterns and DXF for laser cutting (CypCut/CypNest)",
+  "t169": "G-code for CNC milling and a C axis, exact STEP export",
+  "t170": "Over 570 automated tests (xUnit) and an .msi installer via GitHub Actions",
+  "t171": "In-app updates, signed licenses and online activation",
+  "t172": "RadoCAD: 2D drawing of a flange and a stepped shaft with dimensions",
+  "t173": "2D drawing with dimensions",
+  "t174": "RadoCAD: 3D assembly — a plate with four M10 bolts, exploded view",
+  "t175": "3D assembly with constraints",
+  "t176": "RadoCAD: a bent sheet-metal tray with holes",
+  "t177": "Sheet-metal part in 3D",
+  "t178": "RadoCAD: the tray's flat pattern with bend lines, ready for the laser",
+  "t179": "Flat pattern for the laser",
+  "t180": "Download the installer →",
   "t162": "Inquiry",
   "mark": "R"
 };
@@ -199,12 +217,14 @@
   const ariaNodes = Array.from(document.querySelectorAll("[aria-label]"))
     .filter((el) => ARIA_EN[el.getAttribute("aria-label")]);
   const mailLinks = Array.from(document.querySelectorAll('a[href^="mailto:"]'));
+  const altNodes = Array.from(document.querySelectorAll("img[data-i18n-alt]"));
   const metaDesc = document.querySelector('meta[name="description"]');
 
   // Remember the Bulgarian originals once
   nodes.forEach((el) => { el._bg = el.innerHTML; });
   ariaNodes.forEach((el) => { el._bg = el.getAttribute("aria-label"); });
   mailLinks.forEach((el) => { el._bg = el.getAttribute("href"); });
+  altNodes.forEach((el) => { el._bgAlt = el.getAttribute("alt"); });
 
   function apply(lang) {
     const isEn = lang === "en";
@@ -213,6 +233,10 @@
     nodes.forEach((el) => {
       const t = EN[el.dataset.i18n];
       el.innerHTML = isEn && t ? t : el._bg;
+    });
+    altNodes.forEach((el) => {
+      const t = EN[el.dataset.i18nAlt];
+      el.setAttribute("alt", isEn && t ? t : el._bgAlt);
     });
     ariaNodes.forEach((el) => {
       el.setAttribute("aria-label", isEn ? ARIA_EN[el._bg] : el._bg);
