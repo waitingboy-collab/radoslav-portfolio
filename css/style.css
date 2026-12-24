@@ -582,6 +582,7 @@ button{ font: inherit; color: inherit; background: none; border: none; cursor: p
   grid-template-columns: 1fr;
 }
 @media (min-width: 760px){ .projects-grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 760px) and (max-width: 1079.98px){ .project-card-wide:not(:last-child){ grid-column: 1 / -1; } }
 @media (min-width: 1080px){ .projects-grid{ grid-template-columns: repeat(3, 1fr); } }
 .project-card{
   display: flex; flex-direction: column;
@@ -618,6 +619,7 @@ button{ font: inherit; color: inherit; background: none; border: none; cursor: p
   .project-card-wide{ grid-column: 1 / -1; }
   .project-card-wide .pkg-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 32px; }
   .project-actions{ grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+  .project-actions-3{ grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 860px; }
 }
 
 /* ==========================================================================
