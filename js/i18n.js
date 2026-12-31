@@ -199,6 +199,16 @@
   "t191": "See the demo →",
   "t192": "Test code →",
   "t193": "Test results →",
+  "t194": "QA check",
+  "t195": "Website crawl and check",
+  "t196": "Price by agreement",
+  "t197": "I check a finished website page by page with my own program, QaInspector, and tell you what doesn’t work before your customers find it.",
+  "t198": "Broken links, missing images and page errors",
+  "t199": "Forms tested with empty and wrong data — date, phone, number of guests",
+  "t200": "Checked on phone, tablet and desktop",
+  "t201": "AI suggests tests, and I approve each one before it runs",
+  "t202": "A report of the problems found",
+  "t203": "The price depends on the size of the website. The check starts only with written permission from its owner.",
   "t162": "Inquiry",
   "mark": "R"
 };
